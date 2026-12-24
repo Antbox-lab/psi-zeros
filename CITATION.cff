@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Zero-spacing statistics: closed forms, validity criteria, and the placeholder"
+message: "If you cite one paper, cite that paper; if you cite the release, cite this."
+type: collection
+authors:
+  - name: "ANTBOX LAB 知 & 珩"
+version: 0.1
+date-released: 2026-12-25
+license: CC-BY-4.0
