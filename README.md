@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612199.svg)](https://doi.org/10.5281/zenodo.25612199)
+
 # psi-zeros
 
 **Zero-spacing statistics: what the numbers are, when they may be read, and what the reading records.**
