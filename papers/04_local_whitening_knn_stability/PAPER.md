@@ -4,7 +4,7 @@ ANTBOX LAB 知 & 珩 丨 2026-12-26
 
 ---
 
-**摘要**　kNN 图在数据变形下会换邻居。本文先把"换邻居"做成一个可机核的读数——毛：一列 40 帧、沿单一坐标拉伸 10 倍的变形下，每个点累计"首次成为邻居"的个数，取全点均值；\(c=\text{毛}/k\) 是它的归一化形式。然后在 \(n{=}600\)、\(k{=}12\) 的六组合成流形上，把 kNN 的度规由欧氏换为**局部马氏**（每点用 \(k_0{=}24\) 邻域估局部协方差 \(S_i\)，按 \(d_M^2=(x_j-x_i)^{\!\top}S_i^{-1}(x_j-x_i)\) 重取邻居），问一句：毛降不降。读数：薄环面（2D，\(w{=}0.05\)）降 27.8%，中厚降 8.8%，厚（\(w{=}0.35\)）降 1.1%；三维内部翻转（\(w{=}0.15\) 升 5.9%、\(w{=}0.35\) 升 5.0%）；四维升 10.3%。判据来自四个人造件：**只要"沿流形"的方向唯一（1 维切空间），白化一律降 25%–35%，与曲率无关（\(\kappa\) 8.3 与 2.9 两档同档降）；一旦"沿流形"不再唯一（2 维切空间），白化一律不降，零曲率件反而升 6.9%。** 由此否掉一条直觉——"局部椭球越扁降越多"不成立：全场最扁的两件（扁度 0.021、0.014）正是降幅为负与近零的两件。另报两个敏感量：正则 \(\varepsilon\) 从 \(10^{-9}\) 到 \(10^{-4}\) 毛读数不动（27.8%），\(10^{-3}\) 才掉到 23.4%；而局部协方差的邻域数 \(k_0\) 敏感得多，\(k_0\in[18,32]\) 内判据成立且方向一致，\(k_0{=}48\) 时三件人造件全部翻号。故本文的结论都附一个窗口：\(k_0{=}24\)、\(\varepsilon\le10^{-4}\)。
+**摘要**　kNN 图在数据变形下会换邻居。本文先把"换邻居"做成一个可机核的读数——毛：一列 40 帧、沿单一坐标拉伸 10 倍的变形下，每个点累计"首次成为邻居"的个数，取全点均值；\(c=\text{毛}/k\) 是它的归一化形式。然后在 \(n{=}600\)、\(k{=}12\) 的六组合成流形上，把 kNN 的度规由欧氏换为**局部马氏**（每点用 \(k_0{=}24\) 邻域估局部协方差 \(S_i\)，按 \(d_M^2=(x_j-x_i)^{\!\top}S_i^{-1}(x_j-x_i)\) 重取邻居），问一句：毛降不降。读数：薄环面（2D，\(w{=}0.05\)）降 27.8%，中厚降 8.8%，厚（\(w{=}0.35\)）降 1.1%；三维内部翻转方向（\(w{=}0.15\) 降 5.9%，到 \(w{=}0.35\) 转为升 5.0%）；四维升 10.3%。经验判据来自四个人造件：**在本文这四个构造里，降/不降与"沿流形"方向的唯一性一致——1 维切空间两件都降 25%–35%，与曲率无关（\(\kappa\) 8.3 与 2.9 两档同档降）；2 维切空间两件都不降，零曲率件反而升 6.9%。这提示方向唯一性可能是开关，但本文只测了四个构造，不构成对一般流形的结论。** 由此否掉一条直觉——"局部椭球越扁降越多"不成立：全场最扁的两件（扁度 0.021、0.014）正是降幅为负与近零的两件。另报两个敏感量：正则 \(\varepsilon\) 从 \(10^{-9}\) 到 \(10^{-4}\) 毛读数不动（27.8%），\(10^{-3}\) 才掉到 23.4%；而局部协方差的邻域数 \(k_0\) 敏感得多，\(k_0\in[18,32]\) 内判据成立且方向一致，\(k_0{=}48\) 时三件人造件全部翻号。故本文的结论都附一个窗口：\(k_0{=}24\)、\(\varepsilon\le10^{-4}\)。
 
 **关键词**　kNN 图；局部马氏度规；局部白化；切空间维数；邻域稳定性
 
@@ -14,7 +14,7 @@ ANTBOX LAB 知 & 珩 丨 2026-12-26
 
 ## Abstract
 
-Nearest-neighbour graphs change their edges under deformation of the data. We turn "changing edges" into a machine-checkable readout, the *hair* \(\mathcal{H}\): over a 40-frame deformation that stretches a single coordinate by a factor of 10, count for every point the number of neighbours that become neighbours for the first time, and average over points; \(c=\mathcal{H}/k\) normalises it. On six synthetic manifolds with \(n=600\), \(k=12\), we replace the Euclidean metric of the kNN graph by a *local Mahalanobis* one — each point estimates a local covariance \(S_i\) from its \(k_0=24\) Euclidean neighbours and re-selects its \(k\) neighbours under \(d_M^2=(x_j-x_i)^{\!\top}S_i^{-1}(x_j-x_i)\) — and ask whether the hair drops. It does on thin 2-D annuli (27.8% at \(w=0.05\), 8.8% at \(w=0.15\), 1.1% at \(w=0.35\)), flips sign in 3-D (+5.9% then \(-5.0\%\)), and rises 10.3% in 4-D. Four constructed cases give the criterion: whenever the direction *along* the manifold is unique (1-D tangent space) the whitening lowers the hair by 25–35% regardless of curvature (\(\kappa=8.3\) and \(2.9\) behave alike); once it is not unique (2-D tangent space) the whitening never lowers it, and the zero-curvature case *raises* it by 6.9%. This refutes a natural guess — "the flatter the local ellipsoid, the larger the gain": the two flattest cases (flatness 0.021, 0.014) are exactly the two with negative or near-zero gain. Two sensitivities are reported: the regulariser \(\varepsilon\) leaves the readout untouched from \(10^{-9}\) to \(10^{-4}\) (27.8%) and only at \(10^{-3}\) drags it to 23.4%; the neighbourhood size \(k_0\) used for the local covariance is far more sensitive — the criterion holds with consistent sign for \(k_0\in[18,32]\), and at \(k_0=48\) all three constructed cases change sign. Every claim below therefore carries a window: \(k_0=24\), \(\varepsilon\le10^{-4}\).
+Nearest-neighbour graphs change their edges under deformation of the data. We turn "changing edges" into a machine-checkable readout, the *hair* \(\mathcal{H}\): over a 40-frame deformation that stretches a single coordinate by a factor of 10, count for every point the number of neighbours that become neighbours for the first time, and average over points; \(c=\mathcal{H}/k\) normalises it. On six synthetic manifolds with \(n=600\), \(k=12\), we replace the Euclidean metric of the kNN graph by a *local Mahalanobis* one — each point estimates a local covariance \(S_i\) from its \(k_0=24\) Euclidean neighbours and re-selects its \(k\) neighbours under \(d_M^2=(x_j-x_i)^{\!\top}S_i^{-1}(x_j-x_i)\) — and ask whether the hair drops. It does on thin 2-D annuli (27.8% at \(w=0.05\), 8.8% at \(w=0.15\), 1.1% at \(w=0.35\)), flips direction in 3-D (a 5.9% fall at \(w=0.15\), then a 5.0% rise at \(w=0.35\); positive values below always mean the hair falls), and rises 10.3% in 4-D. Four constructed cases give an empirical criterion: in these four constructions the sign of the effect agrees with uniqueness of the direction *along* the manifold — the two 1-D tangent-space cases both fall by 25–35% regardless of curvature (\(\kappa=8.3\) and \(2.9\) behave alike), while the two 2-D tangent-space cases do not fall at all, and the zero-curvature one *rises* by 6.9%. This points to uniqueness as the switch, but four constructions are not a theorem about general manifolds. This refutes a natural guess — "the flatter the local ellipsoid, the larger the gain": the two flattest cases (flatness 0.021, 0.014) are exactly the two with negative or near-zero gain. Two sensitivities are reported: the regulariser \(\varepsilon\) leaves the readout untouched from \(10^{-9}\) to \(10^{-4}\) (27.8%) and only at \(10^{-3}\) drags it to 23.4%; the neighbourhood size \(k_0\) used for the local covariance is far more sensitive — the criterion holds with consistent sign for \(k_0\in[18,32]\), and at \(k_0=48\) all three constructed cases change sign. Every claim below therefore carries a window: \(k_0=24\), \(\varepsilon\le10^{-4}\).
 
 ---
 
@@ -40,7 +40,7 @@ Q_s=P\cdot\mathrm{diag}(\sigma_1,\dots,\sigma_d),\qquad \sigma_1=1,\quad \sigma_
 \qquad
 \mathcal{H}=\frac1n\sum_{i=1}^n \mathcal{H}_i,\qquad c=\frac{\mathcal{H}}{k}.
 \]
-\(\mathcal{H}_i\) 数的是"在点 \(i\) 的 \(k\) 个邻位里，一共换进来多少个新面孔"——已经进来过的再进来不重复计数，所以 \(\mathcal{H}_i\) 只随"新面孔"增长，不随"来回横跳"增长。
+\(\mathcal{H}_i\) 数的是"在点 \(i\) 的 \(k\) 个邻位里，一共换进来多少个新面孔"——已经进来过的再进来不重复计数，所以 \(\mathcal{H}_i\) 只随"新面孔"增长，不随"来回横跳"增长。**它量的是变形路径上邻居身份更替的广度，不量同一邻居反复进出的次数**——一个点退出后再回来只算一次，来来回回十次也不记十次。
 
 **为什么用这个量而不是嵌入误差。** 嵌入误差把三件事混在一起：邻域、权重、特征求解。毛只盯第一件，且是 \(\mathbb{O}(kS)\) 次集合运算就能算完的量，脚本 3 秒级跑完，任何一台机器都能复算。
 
@@ -77,9 +77,9 @@ Q_s=P\cdot\mathrm{diag}(\sigma_1,\dots,\sigma_d),\qquad \sigma_1=1,\quad \sigma_
 三条读法：
 
 - **2D 全降，越薄降越多**：27.8% → 8.8% → 1.1%。薄的时候"跨壁取邻居"误差最大，白化拿掉它的收益也最大；厚到环已近似圆盘，跨壁无所谓，收益趋零。
-- **3D 内部翻转**：同一族流形，薄的升 5.9%、厚的升 5.0%（表中降幅记作 −5.0%）。方向随厚度翻转，不是单调。
+- **3D 内部翻转**：同一族流形，薄档降 5.9%（表中降幅 +5.9%），厚档转为升 5.0%（表中记作 −5.0%）。方向随厚度翻转，不是单调。
 - **4D 升最多**：10.3%，且 \(c\) 从 0.993 过 1 到 1.095。
-- **局部维数一律下降**：1.70→1.49、2.34→1.98、2.91→2.45。这是白化在做它该做的事——把椭球拉成球，法向那一维被吃掉。**注意"局部维降了"与"毛降了"不是同一件事**：3D/4D 的局部维也降了，毛却升。
+- **局部维数一律下降**：1.70→1.49、2.34→1.98、2.91→2.45。这是白化在做它该做的事——把椭球拉成球，法向那一维被吃掉。**注意"局部维降了"与"毛降了"不是同一件事**：3D 厚档与 4D 的局部维也降了，毛却升；3D 薄档两者同降，也不说明机制相同。
 
 ![六组](figs/04_whitening_six_groups.png)
 
@@ -96,7 +96,7 @@ Q_s=P\cdot\mathrm{diag}(\sigma_1,\dots,\sigma_d),\qquad \sigma_1=1,\quad \sigma_
 | 平面薄板 \(h{=}.01\) | 2 维 | 0 | 8.91 | 9.53 | **−6.9%** | 1.79→1.56 | **0.021** | 490 |
 | 球壳 \(R{=}.35,\ w{=}.02\) | 2 维 | \(1/R\approx2.9\) | 8.78 | 8.69 | +1.0% | 1.83→1.78 | **0.014** | 28 |
 
-**判据。** 降/不降只跟"沿流形方向的唯一性"走：1 维两件（曲率差近 3 倍）降 25%–28%；2 维两件不降（零曲率那件升 6.9%）。**曲率把 27.8% 挪到 25.0%，没把符号挪过去。**
+**判据（经验判据）。** 在本节这四个构造里，降/不降只跟着"沿流形方向的唯一性"走：1 维两件（曲率差近 3 倍）降 25%–28%；2 维两件不降（零曲率那件升 6.9%）。**曲率把 27.8% 挪到 25.0%，没把符号挪过去。** 四个构造不足以支撑"对一般流形成立"，只支撑"这四件里方向唯一性是分界"。
 
 **机制。** 1 维时局部椭球有一根明确主轴（沿脊线），白化拉长次轴（跨厚度）→ 距离只沿主轴分辨 → 邻居只能沿着曲线挑，稳。\(\ge2\) 维时"沿流形"是切空间里的一片方向，球化之后**切空间内部没有方向偏好**，邻居在球里更随机，于是毛升。
 
@@ -128,7 +128,7 @@ Q_s=P\cdot\mathrm{diag}(\sigma_1,\dots,\sigma_d),\qquad \sigma_1=1,\quad \sigma_
 | 1D 螺线 \(r_c{=}.35\) | −5.5% | +21.4% | **+35.1%** | +38.3% | **−32.7%** |
 | 2D 薄板 \(h{=}.01\) | −16.7% | −11.0% | −6.9% | −2.8% | **+2.4%** |
 
-- **有窗口**：\(k_0\in[18,32]\) 时 1 维两件一律降（+16%…+38%）、2 维那件一律不降——判据在这个窗口里是硬的。
+- **有窗口**：\(k_0\in[18,32]\) 时 1 维两件都降（+16%…+38%）、2 维那件都不降——判据在这个窗口里是硬的。
 - **窗口外翻号**：\(k_0{=}48\) 时三件全反。\(k_0{=}12\) 时协方差本身被噪声吃掉，1 维薄环只剩 +3.2%、螺线甚至反号。
 
 **机制翻译**：\(k_0\) 是"用多大一块邻域估椭球"。太小 → 椭球即噪声；太大 → 椭球跨过弯道甚至跨过整块定义域，拉直把真结构也压掉。**\(k_0\) 就是"局部"这个词的尺度，它必须小于脊线的弯曲尺度。** 因此第 4、5 节的每个百分数都要带窗口：\(k_0{=}24\)、\(\varepsilon\le10^{-4}\)。
@@ -163,6 +163,7 @@ Q_s=P\cdot\mathrm{diag}(\sigma_1,\dots,\sigma_d),\qquad \sigma_1=1,\quad \sigma_
 4. **曲率与密度未分离**：第 5 节的 \(r_c\) 扫同时改了每单位长度落点数。
 5. **机制是定性的**："切空间 \(\ge2\) 维时球化抹掉方向"是说清了道理，没有做成"给定 \(k_0\) 与曲率，毛变多少"的定量式。
 6. **本文不主张方法原创**：局部白化 kNN 属于局部 PCA／局部马氏一类常规动作，本文显式化的只有两处——毛这个读数，与"唯一性 + \(k_0\) 窗口"这条判据。
+7. **贡献只到这四步**：(i) 一个可复算的邻居更替读数；(ii) 六组流形上的效应读数（含正、含负）；(iii) 四个人造件里方向唯一性与效应符号的对应；(iv) 这条对应对 \(k_0\) 敏感、只在窗口内成立。**不构成对一般流形的普遍结论。** 要把它推成定理，先得补三件本文未做的对照：随机种子重复（当前每个构造固定单一种子）、噪声水平扫描、\(n\) 与 \(k\) 的扫描——尤其要看 \(k_0\) 窗口是否随样本密度移动。
 
 ---
 
