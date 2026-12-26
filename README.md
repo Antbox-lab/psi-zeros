@@ -1,5 +1,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25612199.svg)](https://doi.org/10.5281/zenodo.25612199)
 
+v0.2 DOI [10.5281/zenodo.25646465](https://doi.org/10.5281/zenodo.25646465) · all versions [10.5281/zenodo.25612199](https://doi.org/10.5281/zenodo.25612199)
+
 # psi-zeros
 
 **Zero-spacing statistics: closed forms, validity criteria, the placeholder, and a note on the neighbour graph.**
