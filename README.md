@@ -2,11 +2,11 @@
 
 # psi-zeros
 
-**Zero-spacing statistics: what the numbers are, when they may be read, and what the reading records.**
+**Zero-spacing statistics: closed forms, validity criteria, the placeholder, and a note on the neighbour graph.**
 
-ANTBOX LAB 知 & 珩 丨 2026-12-25
+ANTBOX LAB 知 & 珩 丨 2026-12-26
 
-Three papers on one question, released together. One supplies the numbers, one decides whether a number may be read at all, one says what the reading is recording.
+Three papers on one question, released together, plus a note on the instrument underneath them. One supplies the numbers, one decides whether a number may be read at all, one says what the reading is recording; D asks whether the neighbour graph that all three stand on holds still under deformation.
 
 | # | Paper | What it does | Data scale |
 |---|---|---|---|

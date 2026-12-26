@@ -171,8 +171,8 @@ Q_s=P\cdot\mathrm{diag}(\sigma_1,\dots,\sigma_d),\qquad \sigma_1=1,\quad \sigma_
 
 | 脚本 | 内容 | 用时 |
 |---|---|---|
-| `code/35_hair_mahalanobis.py` | 六组流形欧氏 vs 局部马氏的毛、局部维、扁度；出图 1、图 5 | 9.5 s |
-| `code/fu_ce_tangent_space_whitening.py` | 四格判据、\(\varepsilon\) 七档、曲率四档；出图 2、图 3 | 26.9 s |
+| `code/35_hair_mahalanobis.py` | 六组流形欧氏 vs 局部马氏的毛、局部维、扁度；出图 1、图 5 | 9.4 s |
+| `code/fu_ce_tangent_space_whitening.py` | 四格判据、\(\varepsilon\) 七档、曲率四档；出图 2、图 3 | 26.6 s |
 | `code/k0_sweep.py` | \(k_0\) 五档敏感度；出图 4 | 21.3 s |
 
 数据件：`data/35_马氏白化.json`（六组）、`data/附测_切空间与正则.json`（四格＋\(\varepsilon\)＋曲率）、`data/附测_k0扫.json`（\(k_0\) 五档）。三个 json 都是脚本直接写出的原始读数，正文每张表逐格取自它们；三份脚本在本机（Python 3.12 / numpy / scipy）实跑 exit 0，读数与正文表逐格一致。
