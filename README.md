@@ -13,7 +13,7 @@ Three papers on one question, released together, plus a note on the instrument u
 | A | **[Prime gaps: a closed form with no free parameter](papers/01_prime_gap_closed_form/PAPER.md)** | cumulative distribution of consecutive prime gaps from the Hardy–Littlewood singular series; per-segment relative residual 0.0031%–0.0089% | 620,225,997 gaps, five disjoint segments in \(10^{9}\)–\(1.3\times10^{10}\) |
 | B | **[Validity criteria for zero-spacing statistics](papers/02_zero_statistics_validity/PAPER.md)** | three thresholds before reporting a mean, variance, skewness or kurtosis on a zero segment: quantity type, density drift, sample size | criteria are empirical, not theorems |
 | C | **[Time standing still is a definition](papers/03_time_stillness_placeholder/PAPER.md)** | public time is a stipulated coordinate, not a fact; what survives the degenerate operator is the first-order carry, i.e. the placeholder \(\ast\) | 363,820 zeros, one archived segment |
-| D | **[Does local whitening damp kNN jitter?](papers/04_local_whitening_knn_stability/PAPER.md)** | the kNN graph is the first instrument every reading rests on; local Mahalanobis whitening damps its jitter or not, and in the four constructions tested here the sign tracks one thing — uniqueness of the along-manifold direction, inside a \(k_0\) window | six synthetic manifolds \(n{=}600\) + four hand-built cases, 40-frame deformations |
+| D | **[Does local whitening damp kNN jitter?](papers/04_local_whitening_knn_stability/PAPER.md)** | the kNN graph is the first instrument every reading rests on; whether local Mahalanobis whitening damps its jitter is checked on six manifolds and four constructions — in those four, a substantial gain appears only where the along-manifold direction is unique, and never without a \(k_0\) window | six synthetic manifolds \(n{=}600\) + four hand-built cases, 40-frame deformations |
 
 Read them in either order; A and C both rest on B's criteria, and A's residual claim is meaningless without B. D is not about zeros: it is a note on the instrument (the neighbour graph), shipped in the same repository because the graph, not the reading, is what it fixes.
 
@@ -29,7 +29,7 @@ licenses/                          CC-BY-4.0.txt, MIT.txt
 
 ## Reproduce
 
-Every script is plain Python 3 + NumPy, no GPU, no shared cache, no compiled step. See each paper's own §Reproducibility. Data files shipped here are the derived tables (CDF/PMF/joint arrays, readings JSON); the raw zero archives are public (LMFDB, Odlyzko samples) and are **not** mirrored in this repository — only inventories and download notes.
+The scripts use Python 3 with NumPy; some also require SciPy and Matplotlib. No GPU, shared cache, or compiled step is needed. See each paper's reproducibility section for the exact dependencies. Data files shipped here are the derived tables (CDF/PMF/joint arrays, readings JSON); the raw zero archives are public (LMFDB, Odlyzko samples) and are **not** mirrored in this repository — only inventories and download notes.
 
 ## License
 
